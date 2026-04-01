@@ -59,7 +59,6 @@
         .admin-input { width: 100%; padding: 10px; margin: 5px 0; border: 1px solid #eee; border-radius: 8px; background: #f9f9f9; }
         .btn-add { background: #2ecc71; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; transition: 0.3s; margin-top: 10px; }
 
-        /* Style untuk Acak Nama */
         .generate-container {
             width: 95%; max-width: 700px;
             background: rgba(255, 255, 255, 0.9); border-radius: 25px;
@@ -156,7 +155,7 @@
     </footer>
 
     <script>
-        // --- LOGIKA GENERATE NAMA & COPY ---
+        // --- LOGIKA GENERATE NAMA ---
         let listFirstNames = [];
         let listLastNames = [];
 
@@ -170,28 +169,19 @@
 
         function handleGenerate() {
             if (listFirstNames.length === 0) {
-                alert("Data sedang dimuat, tunggu sebentar...");
+                alert("Data sedang dimuat...");
                 return;
             }
-
             const randomFirst = listFirstNames[Math.floor(Math.random() * listFirstNames.length)];
             let randomLast = listLastNames[Math.floor(Math.random() * listLastNames.length)];
-            
-            while (randomFirst === randomLast && listLastNames.length > 1) {
-                randomLast = listLastNames[Math.floor(Math.random() * listLastNames.length)];
-            }
-
             const fullName = `${randomFirst} ${randomLast}`;
-            const inputOutput = document.getElementById('generatedNameOutput');
-            inputOutput.value = fullName;
-
+            document.getElementById('generatedNameOutput').value = fullName;
             copyToClipboard(fullName);
         }
 
         function copyToClipboard(text) {
             const btn = document.getElementById('btn-generate');
             const originalText = '<i class="fa-solid fa-shuffle"></i> Acak Nama';
-
             if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(text)
                 .then(() => showSuccessEffect(btn, originalText))
@@ -205,18 +195,12 @@
             try {
                 const textArea = document.createElement("textarea");
                 textArea.value = text;
-                textArea.style.position = "fixed"; 
-                textArea.style.left = "-9999px";
-                textArea.style.top = "0";
                 document.body.appendChild(textArea);
-                textArea.focus();
                 textArea.select();
-                const successful = document.execCommand('copy');
+                document.execCommand('copy');
                 document.body.removeChild(textArea);
-                if (successful) showSuccessEffect(btn, originalText);
-            } catch (err) {
-                alert("Browser tidak mendukung fitur salin otomatis.");
-            }
+                showSuccessEffect(btn, originalText);
+            } catch (err) { }
         }
 
         function showSuccessEffect(btn, original) {
@@ -228,7 +212,7 @@
             }, 1500);
         }
 
-        // --- KONFIGURASI FIREBASE TERBARU (INDEXJUDIN) ---
+        // --- KONFIGURASI FIREBASE (ALAMAT SINGAPORE) ---
         const firebaseConfig = {
             apiKey: "AIzaSyA06JdwxU4-gjIVDolSAxGswLcCcddS3QU",
             authDomain: "indexjudin.firebaseapp.com",
@@ -236,8 +220,7 @@
             storageBucket: "indexjudin.firebasestorage.app",
             messagingSenderId: "136922999304",
             appId: "1:136922999304:web:7007dbbc4cd6c65697ffbd",
-            // Tambahan wajib untuk Realtime Database:
-            databaseURL: "https://indexjudin-default-rtdb.firebaseio.com" 
+            databaseURL: "https://indexjudin-default-rtdb.asia-southeast1.firebasedatabase.app"
         };
         
         firebase.initializeApp(firebaseConfig);
@@ -247,7 +230,6 @@
         let isAdmin = false;
         let menuDataCache = {};
 
-        // Login Logic
         function login() {
             const email = document.getElementById('email').value;
             const pass = document.getElementById('password').value;
@@ -272,7 +254,6 @@
             renderMenus();
         });
 
-        // CRUD Logic
         function addMenu() {
             const title = document.getElementById('title').value;
             const url = document.getElementById('url').value;
@@ -286,8 +267,6 @@
                     document.getElementById('url').value = "";
                     document.getElementById('downloadUrl').value = "";
                 });
-            } else {
-                alert("Mohon isi Nama Produk dan URL Link!");
             }
         }
 
@@ -300,12 +279,10 @@
             const container = document.getElementById('menu-container');
             container.innerHTML = "";
             const colors = ['#ff6b6b', '#54a0ff', '#5f27cd', '#ff9f43', '#1dd1a1', '#00d2d3', '#f368e0', '#48dbfb', '#ee5253', '#10ac84'];
-            
             const keys = Object.keys(menuDataCache).reverse();
             keys.forEach((key, index) => {
                 const data = menuDataCache[key];
                 const isNew = data.createdAt && (Date.now() - data.createdAt < 7 * 24 * 60 * 60 * 1000);
-                
                 const wrapper = document.createElement('div');
                 wrapper.className = 'menu-wrapper';
                 wrapper.innerHTML = `
@@ -322,7 +299,7 @@
             });
         }
 
-        function deleteMenu(key) { if(confirm("Hapus link ini?")) db.ref('linkshopee/' + key).remove(); }
+        function deleteMenu(key) { if(confirm("Hapus?")) db.ref('linkshopee/' + key).remove(); }
     </script>
 </body>
 </html>
